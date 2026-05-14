@@ -1,0 +1,265 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    padding: 30px;
+    color: white;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor-principal{
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* PANEL IZQUIERDO */
+
+.panel-izquierdo{
+    width: 300px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.panel-izquierdo h1{
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.btn-agregar{
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,114,255,0.4);
+}
+
+.btn-agregar:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,114,255,0.6);
+}
+
+select{
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+select option{
+    color: black;
+}
+
+/* PANEL DERECHO */
+
+.panel-derecho{
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.panel-derecho h2{
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+/* TAREAS */
+
+.tarea{
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.tarea:hover{
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.12);
+}
+
+.info-tarea h3{
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.info-tarea p{
+    color: rgba(255,255,255,0.75);
+    margin-top: 5px;
+}
+
+/* BOTONES */
+
+.acciones{
+    display: flex;
+    gap: 12px;
+}
+
+.btn-check,
+.btn-eliminar{
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-check{
+    background: linear-gradient(135deg, #00c853, #00e676);
+}
+
+.btn-check:hover{
+    transform: scale(1.08);
+}
+
+.btn-eliminar{
+    background: linear-gradient(135deg, #ff1744, #ff5252);
+}
+
+.btn-eliminar:hover{
+    transform: scale(1.08);
+}
+
+/* COMPLETADA */
+
+.completada{
+    opacity: 0.6;
+}
+
+.completada h3{
+    text-decoration: line-through;
+}
+
+/* CADUCADA */
+
+.caducada{
+    color: #ff5252 !important;
+    font-weight: bold;
+}
+
+/* SIN TAREAS */
+
+.sin-tareas{
+    text-align: center;
+    padding: 50px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    color: rgba(255,255,255,0.7);
+}
+
+/* PAGINA AGREGAR */
+
+.container{
+    width: 420px;
+    margin: auto;
+    margin-top: 60px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.container h1{
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+input,
+.container select{
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    border: none;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+input::placeholder{
+    color: rgba(255,255,255,0.6);
+}
+
+.container button{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container button:hover{
+    transform: translateY(-3px);
+}
+
+.volver{
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.volver:hover{
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px){
+
+    .contenedor-principal{
+        flex-direction: column;
+    }
+
+    .panel-izquierdo{
+        width: 100%;
+    }
+}
+.vence-hoy{
+    color: #ffd54f !important;
+    font-weight: bold;
+    margin-top: 5px;
+}

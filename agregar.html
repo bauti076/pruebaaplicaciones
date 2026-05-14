@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar tarea</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Nueva tarea</h1>
+
+    <input type="text" id="nombre" placeholder="Nombre de la tarea">
+
+    <select id="seccion">
+        <option value="hogar">Hogar</option>
+        <option value="trabajo">Trabajo</option>
+        <option value="estudio">Estudio</option>
+         <option value="otro">Otro</option>
+    </select>
+
+    <!-- FECHA -->
+    <input type="date" id="fecha">
+
+    <button onclick="guardarTarea()">
+        Guardar tarea
+    </button>
+
+    <a href="index.html" class="volver">
+        ⬅ Volver
+    </a>
+
+</div>
+<audio id="sonidoAgregar" src="https://assets.mixkit.co/active_storage/sfx/270/270-preview.mp3"></audio>
+<script>
+
+function guardarTarea(){
+
+    let nombre = document.getElementById("nombre").value;
+    let seccion = document.getElementById("seccion").value;
+    let fecha = document.getElementById("fecha").value;
+
+    if(nombre === ""){
+        alert("Escribe una tarea");
+        return;
+    }
+
+    let sonido = document.getElementById("sonidoAgregar");
+
+    sonido.play();
+
+    let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+    tareas.push({
+        nombre: nombre,
+        seccion: seccion,
+        fecha: fecha,
+        completada: false
+    });
+
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+
+    setTimeout(() => {
+
+        window.location.href = "index.html";
+
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>

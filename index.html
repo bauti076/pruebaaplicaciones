@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barra de Tareas</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <!-- PANEL IZQUIERDO -->
+    <div class="panel-izquierdo">
+
+        <h1>📋 Mis Tareas</h1>
+
+        <a href="agregar.html" class="btn-agregar">
+            + Agregar tarea
+        </a>
+
+        <select id="filtro">
+            <option value="todas">Todas</option>
+            <option value="hogar">Hogar</option>
+            <option value="trabajo">Trabajo</option>
+            <option value="estudio">Estudio</option>
+             <option value="otro">Otro</option>
+        </select>
+
+    </div>
+
+
+    <!-- PANEL DERECHO -->
+    <div class="panel-derecho">
+
+        <h2>Tareas</h2>
+
+        <div id="listaTareas"></div>
+
+    </div>
+
+</div>
+<audio id="sonidoCompletar" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+
+<audio id="sonidoEliminar" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+<script>
+
+let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+function mostrarTareas(){
+
+    let lista = document.getElementById("listaTareas");
+    let filtro = document.getElementById("filtro").value;
+
+    lista.innerHTML = "";
+
+    let tareasFiltradas = [];
+
+    /* FILTRAR TAREAS */
+
+    tareas.forEach((tarea, index) => {
+
+        if(filtro === "todas" || filtro === tarea.seccion){
+
+            tareasFiltradas.push({
+                ...tarea,
+                indexOriginal: index
+            });
+
+        }
+
+    });
+
+    /* ORDENAR:
+       - incompletas arriba
+       - completadas abajo
+    */
+
+    tareasFiltradas.sort((a, b) => {
+        return a.completada - b.completada;
+    });
+
+    /* MOSTRAR */
+
+    tareasFiltradas.forEach((tarea) => {
+
+        let hoy = new Date();
+        let partesFecha = tarea.fecha.split("-");
+
+let fechaTarea = new Date(
+    partesFecha[0],
+    partesFecha[1] - 1,
+    partesFecha[2]
+);
+
+       let vencida = false;
+let venceHoy = false;
+
+if(tarea.fecha !== ""){
+
+    hoy.setHours(0,0,0,0);
+    fechaTarea.setHours(0,0,0,0);
+
+    if(fechaTarea < hoy && !tarea.completada){
+        vencida = true;
+    }
+
+    if(fechaTarea.getTime() === hoy.getTime() && !tarea.completada){
+        venceHoy = true;
+    }
+
+}
+
+        lista.innerHTML += `
+        
+        <div class="tarea ${tarea.completada ? 'completada' : ''}">
+
+            <div class="info-tarea">
+
+                <h3>${tarea.nombre}</h3>
+
+                <p>📂 ${tarea.seccion}</p>
+
+                <p>📅 ${tarea.fecha || 'Sin fecha'}</p>
+
+                ${
+                    vencida
+                    ? `<p class="caducada">⚠ Tarea caducada</p>`
+                    : ""
+                }
+                    ${
+                        venceHoy
+                    ? `<p class="vence-hoy">⏰ Vence hoy</p>`
+                    : ""
+}
+
+            </div>
+
+            <div class="acciones">
+
+                <button class="btn-check"
+                onclick="completarTarea(${tarea.indexOriginal})">
+
+                    ✔
+
+                </button>
+
+                <button class="btn-eliminar"
+                onclick="eliminarTarea(${tarea.indexOriginal})">
+
+                    X
+
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    /* SI NO HAY TAREAS */
+
+    if(tareasFiltradas.length === 0){
+
+        lista.innerHTML = `
+
+        <div class="sin-tareas">
+
+            <h3>📭 No hay tareas pendientes</h3>
+
+        </div>
+
+        `;
+    }
+
+}
+
+function completarTarea(index){
+
+    let sonido = document.getElementById("sonidoCompletar");
+
+    sonido.currentTime = 0;
+    sonido.play();
+
+    tareas[index].completada = !tareas[index].completada;
+
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+
+    mostrarTareas();
+}
+
+function eliminarTarea(index){
+
+    let sonido = document.getElementById("sonidoEliminar");
+
+    sonido.currentTime = 0;
+    sonido.play();
+
+    tareas.splice(index, 1);
+
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+
+    mostrarTareas();
+}
+document.getElementById("filtro")
+.addEventListener("change", mostrarTareas);
+
+mostrarTareas();
+
+</script>
+
+</body>
+</html>
